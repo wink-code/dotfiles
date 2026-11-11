@@ -9,6 +9,7 @@ Managed with **GNU Stow** — change your config, `git diff` sees it immediately
 | Stow package | Contents |
 |---|---|
 | `hyprland` | Hyprland WM, waybar, swaync, hyprlauncher, wlogout, uwsm |
+| `niri` | niri WM (scrollable tiling, config.kdl) |
 | `terminal` | kitty + alacritty |
 | `shell` | .zshrc, .bashrc, .profile, .zprofile, .gitconfig, motd |
 | `nvim` | Neovim (lazy.nvim + 12 plugins, catppuccin theme) |
@@ -62,7 +63,7 @@ cd ~/dotfiles
 Or selectively:
 
 ```bash
-stow hyprland terminal shell nvim yazi tools fcitx5 gtk opencode scripts wallpapers
+stow hyprland niri terminal shell nvim yazi tools fcitx5 gtk opencode scripts wallpapers
 ```
 
 ### 4. Post-install
@@ -96,8 +97,8 @@ git push
 | Scenario | Command |
 |---|---|
 | Minimal server | `stow shell nvim` |
-| Desktop (no Chinese input) | `stow hyprland terminal shell nvim yazi tools gtk scripts wallpapers` |
-| Full desktop | `stow hyprland terminal shell nvim yazi tools fcitx5 gtk opencode scripts wallpapers` |
+| Desktop (no Chinese input) | `stow hyprland niri terminal shell nvim yazi tools gtk scripts wallpapers` |
+| Full desktop | `stow hyprland niri terminal shell nvim yazi tools fcitx5 gtk opencode scripts wallpapers` |
 
 ### Stow tips
 
@@ -118,6 +119,7 @@ stow -R hyprland
 - **Wallpapers**: Stored in `~/imgs/desktop/`. The `wallpaper-cycle.sh` / `wallpaper-restore.sh` scripts reference this path.
 - **Hyprland session**: `.profile` auto-starts Hyprland via `uwsm`. Remove the `exec uwsm` line if you use a display manager.
 - **Hyprland config**: `hyprland.lua` requires the modules in `~/.config/hypr/` in order; `machines/<hostname>.lua` holds machine-specific monitors and devices.
+- **niri**: Single `config.kdl`, hot-reloads on save. Reuses the same `hyprpaper` / `hyprlock` / `wofi` configs as Hyprland.
 - **Notifications**: SwayNC owns `org.freedesktop.Notifications`; the Waybar bell icon opens its control center. The `dunstrc` is kept but not started.
 - **Display modes**: `Super+Shift+D` toggles mirror/extend. Extend keeps workspaces 1-5 on `eDP-1` and 6-10 on `HDMI-A-1`, and restarts Waybar around the output change.
 - **Fcitx5**: Chinese input method. Set up with `fcitx5-configtool` after install.

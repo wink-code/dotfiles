@@ -9,7 +9,7 @@ if ! command -v stow &>/dev/null; then
 fi
 
 echo "==> Backing up existing configs that would conflict..."
-for pkg in hyprland terminal shell nvim yazi tools fcitx5 gtk opencode scripts wallpapers; do
+for pkg in hyprland niri terminal shell nvim yazi tools fcitx5 gtk opencode scripts wallpapers; do
     find "$pkg" -type f | while IFS= read -r file; do
         target="${file#$pkg/}"
         if [ -e "$HOME/$target" ] && [ ! -L "$HOME/$target" ]; then
@@ -21,7 +21,7 @@ for pkg in hyprland terminal shell nvim yazi tools fcitx5 gtk opencode scripts w
 done
 
 echo "==> Stowing all packages..."
-for pkg in hyprland terminal shell nvim yazi tools fcitx5 gtk opencode scripts wallpapers; do
+for pkg in hyprland niri terminal shell nvim yazi tools fcitx5 gtk opencode scripts wallpapers; do
     stow -R "$pkg"
     echo "  $pkg ✓"
 done
