@@ -3,15 +3,36 @@ return {
     'nvim-lspconfig',
     lazy = false,
     config = function()
+      -- 从项目根往上找虚拟环境的解释器
+      local function find_venv(root)
+        if vim.env.VIRTUAL_ENV and vim.env.VIRTUAL_ENV ~= '' then
+          local p = vim.env.VIRTUAL_ENV .. '/bin/python'
+          if vim.uv.fs_stat(p) then return p end
+        end
+        local dir = root or vim.fn.getcwd()
+        for _ = 1, 8 do
+          for _, name in ipairs({ '.venv', 'venv', 'env' }) do
+            local p = dir .. '/' .. name .. '/bin/python'
+            if vim.uv.fs_stat(p) then return p end
+          end
+          local parent = vim.fn.fnamemodify(dir, ':h')
+          if parent == dir then break end
+          dir = parent
+        end
+      end
+
       -- LSP Configuration - pyright for Python files
       vim.lsp.config('pyright', {
         cmd = { vim.fn.expand('$HOME/.local/share/uv/tools/pyright/bin/pyright-langserver'), '--stdio' },
         filetypes = { 'python' },
-        root_markers = { '.git', 'pyproject.toml' },
-        settings = {
-          python = {
-          },
-        },
+        root_markers = { '.git', 'pyproject.toml', 'pyrightconfig.json', 'setup.py', 'setup.cfg', 'requirements.txt', '.venv' },
+        settings = { python = {} },
+        before_init = function(_, config)
+          local python = find_venv(config.root_dir)
+          if python then
+            config.settings.python.pythonPath = python
+          end
+        end,
       })
     -- 在 pyright 配置块之后添加
     vim.lsp.config('clangd', {
@@ -140,7 +161,7 @@ return {
       })
     end,
   },
-  -- File Tree Plugin
+  -- File Tree Plugin (floating)
   {
     'nvim-tree/nvim-tree.lua',
     lazy = false,
@@ -148,9 +169,35 @@ return {
       'nvim-tree/nvim-web-devicons', -- Optional: for file icons
     },
     config = function()
+      local HEIGHT_RATIO = 0.8
+      local WIDTH_RATIO = 0.5
+
       require('nvim-tree').setup({
         view = {
-          side = 'left',
+          float = {
+            enable = true,
+            open_win_config = function()
+              local screen_w = vim.opt.columns:get()
+              local screen_h = vim.opt.lines:get() - vim.opt.cmdheight:get()
+              local window_w = screen_w * WIDTH_RATIO
+              local window_h = screen_h * HEIGHT_RATIO
+              local window_w_int = math.floor(window_w)
+              local window_h_int = math.floor(window_h)
+              local center_x = (screen_w - window_w) / 2
+              local center_y = ((vim.opt.lines:get() - window_h) / 2) - vim.opt.cmdheight:get()
+              return {
+                border = 'rounded',
+                relative = 'editor',
+                row = center_y,
+                col = center_x,
+                width = window_w_int,
+                height = window_h_int,
+              }
+            end,
+          },
+          width = function()
+            return math.floor(vim.opt.columns:get() * WIDTH_RATIO)
+          end,
         },
         renderer = {
           group_empty = true,
@@ -163,7 +210,6 @@ return {
           ignore = true,
         },
       })
-        
     end,
   },
 
@@ -194,11 +240,7 @@ return {
       bottom = {
         { ft = 'dapui_console', title = 'Console' },
       },
-      left = {
-        { ft = 'NvimTree', title = 'Files' },
-      },
       options = {
-        left   = { size = 30 },
         right  = { size = 40 },
         bottom = { size = 10 },
       },
@@ -220,9 +262,6 @@ return {
                 close_command = 'bdelete! %d',
                 right_mouse_command = 'bdelete! %d',
                 diagnostics = 'nvim_lsp',
-                offsets = {
-                    { filetype = 'NvimTree', text = 'File Explorer', text_align = 'left' },
-                },
             },
         })
         vim.keymap.set('n', ']b', ':BufferLineCycleNext<CR>', { desc = 'Next buffer' })
