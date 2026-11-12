@@ -9,6 +9,19 @@
 environment {
     XDG_CURRENT_DESKTOP null
 }
+
+// Extend mode: laptop on the left, Dell (HDMI) on the right.
+// niri has no output mirroring; scale is kept equal so UI size matches across screens.
+output "eDP-1" {
+    scale 1
+    position x=0 y=0
+}
+
+output "HDMI-A-1" {
+    scale 1
+    position x=1920 y=0
+}
+
 input {
     keyboard {
         xkb {

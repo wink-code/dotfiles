@@ -1,11 +1,19 @@
-[manager]
+[mgr]
 show_hidden = true
 sort_dir_first = true
 
 [preview]
-image_backend = "chafa"
 image_quality = 90
 
 [opener]
-edit = [{ run = 'nvim "$0"', block = true }]
-open = [{ run = 'xdg-open "$0"', desktop = true }]
+edit = [{ run = 'nvim %s', block = true }]
+image = [{ run = 'gwenview %s1', orphan = true }]
+pdf = [{ run = 'okular %s1', orphan = true }]
+epub = [{ run = 'foliate %s1', orphan = true }]
+
+[open]
+prepend_rules = [
+    { mime = "image/*", use = "image" },
+    { mime = "application/pdf", use = "pdf" },
+    { url = "*.epub", use = "epub" },
+]
