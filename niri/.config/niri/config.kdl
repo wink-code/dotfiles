@@ -8,6 +8,9 @@
 // https://niri-wm.github.io/niri/Configuration:-Input
 environment {
     XDG_CURRENT_DESKTOP null
+    XMODIFIERS "@im=fcitx"
+    QT_IM_MODULE "fcitx"
+    SDL_IM_MODULE "fcitx"
 }
 
 // Extend mode: laptop on the left, Dell (HDMI) on the right.
@@ -382,6 +385,8 @@ binds {
     Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
     Mod+D hotkey-overlay-title="Run an Application: wofi" { spawn "wofi" "--show" "drun"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
+
+    Super+X hotkey-overlay-title="Logout menu" { spawn "wlogout"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
