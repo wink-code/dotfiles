@@ -113,6 +113,8 @@ alias pacup='pacman -Syu'
 alias pacin='pacman -S'
 alias pacrm='pacman -Rns'
 
+alias ff='fastfetch'
+
 setopt EXTENDED_GLOB
 LANG=en_US.UTF-8
 export LANG
