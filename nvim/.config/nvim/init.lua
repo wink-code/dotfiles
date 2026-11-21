@@ -47,6 +47,20 @@ vim.o.confirm = true
 -- Use <Esc> to exit terminal mode
 vim.keymap.set('t', '<Esc>', '<C-\\><C-n>')
 
+-- Win/Super 组合在所有模式都不响应，别让 Win 键进入 Neovim
+-- 否则未映射的 <D-x>、<D-Space>、<D-Tab> 等会被当成文本写进 buffer
+local super_chars = [[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~]]
+for c in super_chars:gmatch('.') do
+  vim.keymap.set({ '', '!', 't' }, '<D-' .. c .. '>', '<Nop>', { silent = true })
+end
+for _, k in ipairs({
+  'Space', 'Tab', 'CR', 'BS', 'Esc', 'Del', 'Insert',
+  'Left', 'Right', 'Up', 'Down', 'Home', 'End', 'PageUp', 'PageDown',
+  'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12',
+}) do
+  vim.keymap.set({ '', '!', 't' }, '<D-' .. k .. '>', '<Nop>', { silent = true })
+end
+
 -- Map <A-j>, <A-k>, <A-h>, <A-l> to navigate between windows in any modes
 vim.keymap.set({ 't', 'i' }, '<A-h>', '<C-\\><C-n><C-w>h')
 vim.keymap.set({ 't', 'i' }, '<A-j>', '<C-\\><C-n><C-w>j')
