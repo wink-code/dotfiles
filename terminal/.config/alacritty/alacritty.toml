@@ -1,5 +1,7 @@
 [general]
 live_config_reload = true
+# 换主题只改这一行, 可选 themes/ 下的文件
+import = ["themes/rose-pine.toml"]
 
 [window]
 padding = { x = 15, y = 15 }
@@ -19,42 +21,3 @@ hide_when_typing = true
 [scrolling]
 history = 10000
 multiplier = 3
-
-# Tokyo Night Moon, 与 kitty/current-theme.conf 同一套色
-[colors.primary]
-background = "#222436"
-foreground = "#c8d3f5"
-dim_foreground = "#828bb8"
-bright_foreground = "#c8d3f5"
-
-[colors.cursor]
-text = "#222436"
-cursor = "#c8d3f5"
-
-[colors.vi_mode_cursor]
-text = "#222436"
-cursor = "#82aaff"
-
-[colors.selection]
-text = "#c8d3f5"
-background = "#2d3f76"
-
-[colors.normal]
-black = "#1b1d2b"
-red = "#ff757f"
-green = "#c3e88d"
-yellow = "#ffc777"
-blue = "#82aaff"
-magenta = "#c099ff"
-cyan = "#86e1fc"
-white = "#828bb8"
-
-[colors.bright]
-black = "#444a73"
-red = "#ff8d94"
-green = "#c7fb6d"
-yellow = "#ffd8ab"
-blue = "#9ab8ff"
-magenta = "#caabff"
-cyan = "#b2ebff"
-white = "#c8d3f5"
