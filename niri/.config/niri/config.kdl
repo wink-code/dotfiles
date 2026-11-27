@@ -340,9 +340,15 @@ window-rule {
 
 // 焦点环默认会在窗口后面铺一整块实心背景, 半透明窗口聚焦时壁纸就被挡住了.
 // 让这些终端只画环不画背景, 透明度才能一直生效.
+// 再加上圆角和背景模糊, 0.90 的透明度看起来才是毛玻璃而不是单纯透.
 window-rule {
     match app-id=r#"^(Alacritty|kitty)$"#
     draw-border-with-background false
+    geometry-corner-radius 12
+    clip-to-geometry true
+    background-effect {
+        blur true
+    }
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
