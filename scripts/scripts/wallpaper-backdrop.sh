@@ -25,8 +25,11 @@ wallpaper=$(awk -F= '
 
 [ -n "$wallpaper" ] && [ -f "$wallpaper" ] || exit 1
 
+# ImageMagick blur: radius x sigma. Bigger sigma = stronger blur.
+BLUR=${BACKDROP_BLUR:-0x1}
+
 mkdir -p -- "$STATE_DIR"
-magick "$wallpaper" -blur 0x20 "$BACKDROP"
+magick "$wallpaper" -blur "$BLUR" "$BACKDROP"
 
 # A stale instance from a previous niri session would sit on top.
 pkill -x swaybg 2>/dev/null || true
