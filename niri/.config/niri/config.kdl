@@ -289,7 +289,7 @@ layout {
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
 spawn-at-startup "hyprpaper"
-spawn-sh-at-startup "~/scripts/wallpaper-backdrop.sh"
+spawn-sh-at-startup "~/.config/scripts/wallpaper-backdrop.sh"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
