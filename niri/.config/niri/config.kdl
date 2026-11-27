@@ -289,6 +289,7 @@ layout {
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
 spawn-at-startup "hyprpaper"
+spawn-sh-at-startup "~/scripts/wallpaper-backdrop.sh"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -349,6 +350,12 @@ window-rule {
     background-effect {
         blur true
     }
+}
+
+// overview 的 backdrop 壁纸: swaybg 画一层模糊壁纸, 正常桌面壁纸仍由 hyprpaper 画.
+layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop true
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
