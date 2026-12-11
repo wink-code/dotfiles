@@ -18,4 +18,5 @@ if [ -f ~/.config/hypr/env ]; then
 fi
 
 fastfetch
+echo "人生如钟摆, 在痛苦和无聊之间摆动."
 printf '\n'

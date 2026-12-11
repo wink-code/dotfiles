@@ -249,6 +249,17 @@ vim.o.foldlevel = 99
 vim.keymap.set('v', '<Tab>', '>gv', { desc = 'Indent and reselect' })
 vim.keymap.set('v', '<S-Tab>', '<gv', { desc = 'Dedent and reselect' })
 
+-- HTML/JS use 2-space indentation instead of the global 4
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { 'html', 'javascript' },
+  callback = function()
+    vim.opt_local.tabstop = 2
+    vim.opt_local.shiftwidth = 2
+    vim.opt_local.softtabstop = 2
+    vim.opt_local.expandtab = true
+  end,
+})
+
 --==========================
 --5. toggle comment (Ctrl+/) like VS Code
 --==========================
