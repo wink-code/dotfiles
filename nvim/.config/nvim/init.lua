@@ -242,6 +242,7 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 vim.o.foldlevel = 99
+vim.o.foldcolumn = '1'
 
 --==========================
 --4. indent like VS Code (Tab/Shift+Tab in visual mode)
