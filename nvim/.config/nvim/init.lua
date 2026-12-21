@@ -250,9 +250,9 @@ vim.o.foldcolumn = '1'
 vim.keymap.set('v', '<Tab>', '>gv', { desc = 'Indent and reselect' })
 vim.keymap.set('v', '<S-Tab>', '<gv', { desc = 'Dedent and reselect' })
 
--- HTML/JS use 2-space indentation instead of the global 4
+-- HTML/JS/Vue/CSS use 2-space indentation instead of the global 4
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = { 'html', 'javascript' },
+  pattern = { 'html', 'javascript', 'vue', 'css' },
   callback = function()
     vim.opt_local.tabstop = 2
     vim.opt_local.shiftwidth = 2
