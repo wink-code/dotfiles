@@ -255,19 +255,60 @@ return {
     lazy = false,
     dependencies = { 'nvim-tree/nvim-web-devicons' },
     config = function()
+        -- 关闭 buffer 但保留窗口布局（:bdelete 默认会关掉所有显示它的窗口）
+        local function close_buffer(buf, force)
+            buf = (buf and buf > 0) and buf or vim.api.nvim_get_current_buf()
+            if not vim.api.nvim_buf_is_valid(buf) then return end
+
+            local wins = vim.fn.win_findbuf(buf)
+            local repl, created
+            if #wins > 0 then
+                -- 替补 buffer：最近使用过的其它 listed buffer，没有就新建空 buffer
+                local newest
+                for _, info in ipairs(vim.fn.getbufinfo({ buflisted = 1 })) do
+                    if info.bufnr ~= buf and (not newest or info.lastused > newest.lastused) then
+                        newest = info
+                    end
+                end
+                if newest then
+                    repl = newest.bufnr
+                else
+                    repl = vim.api.nvim_create_buf(true, false)
+                    created = true
+                end
+                for _, win in ipairs(wins) do
+                    vim.api.nvim_win_set_buf(win, repl)
+                end
+            end
+
+            local ok, err = pcall(vim.cmd, (force and 'bdelete! ' or 'bdelete ') .. buf)
+            -- 删除失败（例如保存提示里点 Cancel）：还原窗口
+            if not ok and repl and vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buflisted then
+                for _, win in ipairs(wins) do
+                    if vim.api.nvim_win_is_valid(win) then
+                        vim.api.nvim_win_set_buf(win, buf)
+                    end
+                end
+                if created then vim.api.nvim_buf_delete(repl, { force = true }) end
+                -- E516 是保存提示里点了 Cancel，不算错误
+                if err and not err:match('E516') then
+                    vim.api.nvim_echo({ { err, 'ErrorMsg' } }, true, {})
+                end
+            end
+        end
         require('bufferline').setup({
             options = {
                 mode = 'buffers',
                 numbers = 'ordinal',
-                close_command = 'bdelete! %d',
-                right_mouse_command = 'bdelete! %d',
+                close_command = function(buf) close_buffer(buf, true) end,
+                right_mouse_command = function(buf) close_buffer(buf, true) end,
                 diagnostics = 'nvim_lsp',
             },
         })
         vim.keymap.set('n', ']b', ':BufferLineCycleNext<CR>', { desc = 'Next buffer' })
         vim.keymap.set('n', '[b', ':BufferLineCyclePrev<CR>', { desc = 'Prev buffer' })
         vim.keymap.set('n', '<leader>bp', ':BufferLinePick<CR>', { desc = 'Pick buffer' })
-        vim.keymap.set('n', '<leader>bq', ':bdelete<CR>', { desc = 'Close buffer' })
+        vim.keymap.set('n', '<leader>bq', function() close_buffer() end, { desc = 'Close buffer' })
         vim.keymap.set('n', '<A-1>', '<Cmd>BufferLineGoToBuffer 1<CR>', { desc = 'Buffer 1' })
         vim.keymap.set('n', '<A-2>', '<Cmd>BufferLineGoToBuffer 2<CR>', { desc = 'Buffer 2' })
         vim.keymap.set('n', '<A-3>', '<Cmd>BufferLineGoToBuffer 3<CR>', { desc = 'Buffer 3' })
