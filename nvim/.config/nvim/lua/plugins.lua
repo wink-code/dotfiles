@@ -362,7 +362,7 @@ return {
     lazy = false,
     build = ':TSUpdate',
     config = function()
-        require('nvim-treesitter').install { 'python', 'lua', 'vim', 'bash', 'c', 'markdown' }
+        require('nvim-treesitter').install { 'python', 'lua', 'vim', 'bash', 'c', 'markdown', 'javascript', 'html', 'vue', 'css' }
     end,
   },
   {
