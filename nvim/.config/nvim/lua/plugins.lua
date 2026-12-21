@@ -61,7 +61,7 @@ return {
 
           vim.keymap.set('n', 'gd', vim.lsp.buf.definition,       { buffer = bufnr, desc = 'Go to definition' })
           vim.keymap.set('n', 'gr', vim.lsp.buf.references,       { buffer = bufnr, desc = 'Find references' })
-          vim.keymap.set('n', 'gs', vim.lsp.buf.document_symbol,  { buffer = bufnr, desc = 'Document symbols' })
+          vim.keymap.set('n', 'gs', require('fzf-lua').lsp_document_symbols, { buffer = bufnr, desc = 'Document symbols' })
           vim.keymap.set('n', 'K',  vim.lsp.buf.hover,            { buffer = bufnr, desc = 'Hover' })
 
           vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename,               { buffer = bufnr, desc = 'Rename' })
