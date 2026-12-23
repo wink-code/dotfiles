@@ -49,11 +49,36 @@ sudo pacman -S --needed \
   brightnessctl upower \
   networkmanager network-manager-applet blueman \
   fzf shellcheck ruff python gcc \
-  gtk3 stow \
-  ttf-jetbrains-mono-nerd noto-fonts-cjk
+  gtk3 stow
 ```
 
-### 3. Stow
+### 3. Fonts
+
+| Font | Used by | Install |
+|---|---|---|
+| JetBrainsMono Nerd Font | kitty, alacritty, waybar, swaync, fontconfig | `sudo pacman -S ttf-jetbrains-mono-nerd` (extra) |
+| Maple Mono NF CN | Chinese fallback in kitty + fontconfig | `sudo pacman -S ttf-maplemono-nf-cn-unhinted` (archlinuxcn, see below) |
+| Noto Color Emoji | emoji fallback in kitty + fontconfig | `sudo pacman -S noto-fonts-emoji` (extra) |
+| Symbols Nerd Font | Nerd Font glyph fallback in kitty | `sudo pacman -S ttf-nerd-fonts-symbols` (extra) |
+| Noto Sans CJK SC | CJK UI fallback in swaync | `sudo pacman -S noto-fonts-cjk` (extra) or `adobe-source-han-sans-cn-fonts` |
+
+`ttf-maplemono-nf-cn-unhinted` is packaged in the `archlinuxcn` repo, not in official Arch repos. Add it to `/etc/pacman.conf`:
+
+```ini
+[archlinuxcn]
+Server = https://mirrors.ustc.edu.cn/archlinuxcn/$arch
+```
+
+Then install the keyring and the font:
+
+```bash
+sudo pacman -Sy archlinuxcn-keyring
+sudo pacman -S ttf-maplemono-nf-cn-unhinted
+```
+
+Alternatively, download the TTF files from <https://github.com/subframe7536/maple-font/releases> into `~/.local/share/fonts/` and run `fc-cache -f`.
+
+### 4. Stow
 
 ```bash
 cd ~/dotfiles
@@ -66,7 +91,7 @@ Or selectively:
 stow hyprland niri terminal shell nvim yazi tools fcitx5 gtk opencode scripts wallpapers
 ```
 
-### 4. Post-install
+### 5. Post-install
 
 ```bash
 # Restart shell
