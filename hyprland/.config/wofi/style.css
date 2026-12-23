@@ -6,7 +6,8 @@ window {
 }
 
 #input {
-    visibility: hidden;
+    padding: 6px;
+    border: 2px solid #2D8C99;
 }
 
 #entry:selected {
